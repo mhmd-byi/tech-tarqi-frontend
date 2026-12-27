@@ -89,7 +89,11 @@ export default function CouponsPage() {
         const coupon = await createCoupon({
           code: value.code.trim(),
           type: value.type,
-          amount: Number(value.amount),
+          // Fixed discounts are stored in cents, the same unit as plan prices.
+          amount:
+            value.type === "fixed"
+              ? Math.round(Number(value.amount) * 100)
+              : Number(value.amount),
           applicablePlans: selectedPlans,
           startsAt: value.startsAt || undefined,
           expiresAt: value.expiresAt || undefined,
